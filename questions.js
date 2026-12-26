@@ -347,3 +347,174 @@ window.QUIZZES.push({
     }
   ]
 });
+
+// ---------------------------------------------------------------------------
+// QUIZ 3
+// ---------------------------------------------------------------------------
+window.QUIZZES.push({
+  id: "quiz3",
+  title: "Quiz 3",
+  note: "Floder, fart, TV-serier, bands, kroppen …",
+  categories: [
+    {
+      id: "floder",
+      category: "Floder",
+      emoji: "🌊",
+      question: "Ranger floderne efter længde",
+      order: "Længst øverst",
+      source: "Længde fra kilde til udløb",
+      items: [
+        { id: "nile",    name: "Nilen (Afrika)",       value: "ca. 6.650 km", wiki: "Nile" },
+        { id: "yangtze", name: "Yangtze (Kina)",       value: "ca. 6.300 km", wiki: "Yangtze" },
+        { id: "volga",   name: "Volga (Rusland)",      value: "ca. 3.530 km", wiki: "Volga" },
+        { id: "danube",  name: "Donau (Europa)",       value: "ca. 2.850 km", wiki: "Danube" },
+        { id: "rhine",   name: "Rhinen (Europa)",      value: "ca. 1.230 km", wiki: "Rhine" },
+        { id: "thames",  name: "Themsen (England)",    value: "ca. 346 km",   wiki: "River_Thames" }
+      ]
+    },
+    {
+      id: "levealder",
+      category: "Dyr",
+      emoji: "🐢",
+      question: "Ranger dyrene efter hvor længe de kan leve",
+      order: "Længst levetid øverst",
+      source: "Typisk høj levealder for arten",
+      items: [
+        { id: "greenlandshark", name: "Grønlandshaj",              value: "op til ca. 400 år", wiki: "Greenland_shark" },
+        { id: "tortoise",       name: "Galápagos-kæmpeskildpadde", value: "over 100 år",       wiki: "Galápagos_tortoise" },
+        { id: "elephant2",      name: "Elefant",                   value: "60–70 år",          wiki: "Elephant" },
+        { id: "horse",          name: "Hest",                      value: "25–30 år",          wiki: "Horse" },
+        { id: "cat",            name: "Kat",                       value: "12–18 år",          wiki: "Cat" },
+        { id: "hamster",        name: "Hamster",                   value: "2–3 år",            wiki: "Golden_hamster" }
+      ]
+    },
+    {
+      id: "fart",
+      category: "Fart",
+      emoji: "🚀",
+      question: "Ranger dem efter tophastighed",
+      order: "Hurtigst øverst",
+      source: "Tophastighed i km/t",
+      items: [
+        { id: "concorde", name: "Concorde (passagerfly)",       value: "ca. 2.180 km/t", wiki: "Concorde" },
+        { id: "tgv",      name: "TGV (fransk tog, rekordtur)",  value: "574,8 km/t",     wiki: "TGV" },
+        { id: "f1",       name: "Formel 1-bil",                 value: "ca. 370 km/t",   wiki: "Formula_One_car" },
+        { id: "cheetah",  name: "Gepard",                       value: "ca. 110 km/t",   wiki: "Cheetah" },
+        { id: "bolt",     name: "Usain Bolt (løb)",             value: "ca. 44,7 km/t",  wiki: "Usain_Bolt" },
+        { id: "snail",    name: "Havesnegl",                    value: "ca. 0,05 km/t",  wiki: "Cornu_aspersum" }
+      ]
+    },
+    {
+      id: "byer",
+      category: "Danske byer",
+      emoji: "🏙️",
+      question: "Ranger byerne efter indbyggertal",
+      order: "Flest indbyggere øverst",
+      source: "Indbyggere i byområdet (Danmarks Statistik, afrundet)",
+      items: [
+        { id: "cph",     name: "København", value: "ca. 1,4 mio.", wiki: "Copenhagen" },
+        { id: "odense",  name: "Odense",    value: "ca. 182.000",  wiki: "Odense" },
+        { id: "esbjerg", name: "Esbjerg",   value: "ca. 72.000",   wiki: "Esbjerg" },
+        { id: "vejle",   name: "Vejle",     value: "ca. 61.000",   wiki: "Vejle" },
+        { id: "viborg",  name: "Viborg",    value: "ca. 41.000",   wiki: "Viborg,_Denmark" },
+        { id: "skagen",  name: "Skagen",    value: "ca. 7.700",    wiki: "Skagen" }
+      ]
+    },
+    {
+      id: "tvserier",
+      category: "Danske TV-serier",
+      emoji: "📺",
+      question: "Ranger serierne efter hvornår de havde premiere",
+      order: "Ældst øverst",
+      source: "Premiereår",
+      items: [
+        { id: "matador",     name: "Matador",      value: "1978", wiki: "Matador_(Danish_TV_series)" },
+        { id: "riget",       name: "Riget",        value: "1994", wiki: "Rigshospitalet" },
+        { id: "taxa",        name: "Taxa",         value: "1997", wiki: "Taxicab" },
+        { id: "rejseholdet", name: "Rejseholdet",  value: "2000", wiki: "Mads_Mikkelsen" },
+        { id: "forbrydelsen", name: "Forbrydelsen", value: "2007", wiki: "The_Killing_(Danish_TV_series)" },
+        { id: "borgen",      name: "Borgen",       value: "2010", wiki: "Borgen_(TV_series)" }
+      ]
+    },
+    {
+      id: "bands",
+      category: "Musik",
+      emoji: "🎸",
+      question: "Ranger bandsene efter hvornår de blev dannet",
+      order: "Ældst øverst",
+      source: "Året bandet blev dannet",
+      items: [
+        { id: "stones",    name: "The Rolling Stones", value: "1962", wiki: "The_Rolling_Stones" },
+        { id: "queen",     name: "Queen",              value: "1970", wiki: "Queen_(band)" },
+        { id: "abba",      name: "ABBA",               value: "1972", wiki: "file:ABBA_-_TopPop_1974_5.png" },
+        { id: "u2",        name: "U2",                 value: "1976", wiki: "U2" },
+        { id: "metallica", name: "Metallica",          value: "1981", wiki: "Metallica" },
+        { id: "coldplay",  name: "Coldplay",           value: "1997", wiki: "Coldplay" }
+      ]
+    },
+    {
+      id: "vand",
+      category: "Mad & drikke",
+      emoji: "🍉",
+      question: "Ranger fødevarerne efter hvor meget vand de indeholder",
+      order: "Mest vand øverst",
+      source: "Vandindhold i procent (USDA)",
+      items: [
+        { id: "cucumber",   name: "Agurk",       value: "ca. 95 %", wiki: "Cucumber" },
+        { id: "watermelon", name: "Vandmelon",   value: "ca. 91 %", wiki: "Watermelon" },
+        { id: "apple",      name: "Æble",        value: "ca. 86 %", wiki: "Apple" },
+        { id: "banana",     name: "Banan",       value: "ca. 75 %", wiki: "Banana" },
+        { id: "whitebread", name: "Franskbrød",  value: "ca. 36 %", wiki: "White_bread" },
+        { id: "butter",     name: "Smør",        value: "ca. 16 %", wiki: "Butter" }
+      ]
+    },
+    {
+      id: "distancer",
+      category: "Sport",
+      emoji: "🏃",
+      question: "Ranger løbene efter distance",
+      order: "Længst øverst",
+      source: "Samlet distance",
+      items: [
+        { id: "tdf",      name: "Tour de France (hele løbet)",        value: "ca. 3.400 km", wiki: "Tour_de_France" },
+        { id: "ironman",  name: "Ironman (svøm + cykel + løb)",       value: "226 km",       wiki: "Ironman_Triathlon" },
+        { id: "marathon", name: "Maraton",                            value: "42,2 km",      wiki: "Marathon" },
+        { id: "channel",  name: "Svømme over Den Engelske Kanal",     value: "ca. 34 km",    wiki: "English_Channel" },
+        { id: "halfmara", name: "Halvmaraton",                        value: "21,1 km",      wiki: "Half_marathon" },
+        { id: "10000m",   name: "10.000 m på stadion",                value: "10 km",        wiki: "10,000_metres" }
+      ]
+    },
+    {
+      id: "bygget",
+      category: "Bygninger",
+      emoji: "🏛️",
+      question: "Ranger bygningerne efter hvornår de stod færdige",
+      order: "Ældst øverst",
+      source: "Årstal for færdiggørelse",
+      items: [
+        { id: "cheops",     name: "Keops-pyramiden (Egypten)",   value: "ca. 2560 f.Kr.", wiki: "Great_Pyramid_of_Giza" },
+        { id: "colosseum",  name: "Colosseum (Rom)",             value: "80 e.Kr.",       wiki: "Colosseum" },
+        { id: "hagia",      name: "Hagia Sophia (Istanbul)",     value: "537",            wiki: "Hagia_Sophia" },
+        { id: "rundetaarn", name: "Rundetårn (København)",       value: "1642",           wiki: "Rundetårn" },
+        { id: "eiffel",     name: "Eiffeltårnet (Paris)",        value: "1889",           wiki: "Eiffel_Tower" },
+        { id: "sydneyopera", name: "Operahuset i Sydney",        value: "1973",           wiki: "Sydney_Opera_House" }
+      ]
+    },
+    {
+      id: "kroppen",
+      category: "Kroppen",
+      emoji: "🫀",
+      question: "Ranger organerne efter vægt hos en voksen",
+      order: "Tungest øverst",
+      source: "Typisk vægt hos en voksen",
+      items: [
+        { id: "skin",    name: "Huden (det største organ)", value: "ca. 4 kg",    wiki: "Human_skin" },
+        { id: "liver",   name: "Leveren",                   value: "ca. 1,5 kg",  wiki: "Liver" },
+        { id: "brain",   name: "Hjernen",                   value: "ca. 1,35 kg", wiki: "Human_brain" },
+        { id: "heart",   name: "Hjertet",                   value: "ca. 300 g",   wiki: "Heart" },
+        { id: "kidney",  name: "En nyre",                   value: "ca. 150 g",   wiki: "file:Blausen_0592_KidneyAnatomy_01.png" },
+        { id: "thyroid", name: "Skjoldbruskkirtlen",        value: "ca. 20 g",    wiki: "Thyroid" }
+      ]
+    }
+  ]
+});

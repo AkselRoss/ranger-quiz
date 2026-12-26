@@ -57,6 +57,7 @@ Each quiz has 10 categories with six picture cards each.
 
 - **Quiz 1** (played December 2026): Geography (country area) · World's tallest buildings · Stadiums · Famous Danes (birth year) · Film (box office) · Music (release year) · Food (calories per 100 g) · Sport (Olympic medals) · Danish companies (revenue) · Danish history (year).
 - **Quiz 2:** Mountains (height) · Animals (weight) · Space (diameter) · Danish brands (year founded) · Film (running time) · Eurovision (winning year) · Chili (Scoville strength) · Tennis (Grand Slam titles) · Danish islands (area) · Inventions (year).
+- **Quiz 3:** Rivers (length) · Animals (lifespan) · Speed (top speed) · Danish cities (population) · Danish TV series (premiere year) · Bands (year formed) · Food (water content) · Sport (distance) · Buildings (year completed) · The body (organ weight).
 
 The six items are deliberately picked from different places in each list, not just the top 6, so the order takes real knowledge.
 
