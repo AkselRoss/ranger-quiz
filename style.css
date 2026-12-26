@@ -295,6 +295,80 @@ input { font: inherit; }
 .ph-scores { display: flex; gap: .6rem; justify-content: center; margin-top: .8rem; }
 .ph-scores .pill b { color: var(--ink); }
 
+/* =================================================================
+   v2: any number of teams, quiz picker, countdown
+   ================================================================= */
+.score-chip, .join-card, .pill { --tc: var(--panel-line); }
+.score-chip { border-color: color-mix(in srgb, var(--tc) 60%, transparent); }
+.score-chip .badge { background: var(--tc); }
+.score-chip .nm { max-width: 11rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scoreboard { flex-wrap: wrap; justify-content: flex-end; }
+.scoreboard.many { gap: .5rem; }
+.scoreboard.many .score-chip { font-size: 1.05rem; padding: .35rem .9rem .35rem .4rem; gap: .55rem; }
+.scoreboard.many .score-chip .badge { width: 1.9rem; height: 1.9rem; font-size: 1rem; }
+.scoreboard.many .score-chip .nm { max-width: 7.5rem; }
+.scoreboard.many .score-chip .status { font-size: .75rem; }
+
+.lobby { display: flex; flex-direction: column; gap: 3vh; justify-content: center; }
+.setup { display: flex; justify-content: center; align-items: center; gap: 2.5rem; margin-top: 2.5vh; flex-wrap: wrap; }
+.setup-item { display: flex; align-items: center; gap: .8rem; }
+.setup-item .lbl { color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; }
+.setup-item .code { font-size: 1.5rem; letter-spacing: .15em; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 4px; }
+.seg button { background: transparent; color: var(--muted); font-weight: 700; padding: .5em 1.2em; border-radius: 999px; font-size: 1.05rem; }
+.seg button.on { background: var(--ink); color: #160f3a; }
+.stepper { display: inline-flex; align-items: center; gap: .3rem; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 999px; padding: 4px; }
+.stepper button { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: rgba(255,255,255,.1); color: var(--ink); font-size: 1.4rem; font-weight: 700; line-height: 1; }
+.stepper button:disabled { opacity: .3; cursor: default; }
+.stepper span { min-width: 5.5rem; text-align: center; font-weight: 800; font-size: 1.15rem; }
+
+.join-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 2vh 1.6vw; width: 100%; }
+.join-card { border-color: color-mix(in srgb, var(--tc) 60%, transparent); padding: 1.4rem 1rem; gap: .8rem; }
+.join-card .jc-head { display: flex; align-items: center; gap: .6rem; width: 100%; }
+.join-card .jc-head .badge { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; color: #160f3a; font-weight: 800; font-size: 1.2rem; }
+.join-card input { font-size: 1.6rem; }
+.join-card .qr svg { width: var(--qr); }
+
+.q-row { position: relative; }
+.countdown {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: baseline; gap: .3rem;
+  padding: .5rem 1.4rem; border-radius: 999px; font-weight: 800;
+  background: var(--ok); color: #3a2c00; box-shadow: 0 8px 30px rgba(255, 217, 61, .35);
+  animation: drop .4s ease both;
+}
+.countdown .sec { font-size: 3.2rem; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+.countdown .lbl { font-size: 1.1rem; }
+.countdown.urgent { background: var(--bad); color: #fff; box-shadow: 0 8px 30px rgba(255, 107, 107, .5); animation: pulse .5s ease-in-out infinite alternate; }
+.countdown.done { background: var(--panel); color: var(--good); border: 2px solid var(--good); box-shadow: none; font-size: 1.3rem; padding: .7rem 1.4rem; }
+@keyframes pulse { to { transform: translateY(-50%) scale(1.08); } }
+
+.reveal-head .th.team { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; font-size: 1.05rem; }
+.reveal.many .guess { gap: .35rem; font-size: clamp(.85rem, 1.7vh, 1rem); }
+.reveal.many .guess .gain { min-width: 2.6rem; }
+.round-sum { flex-wrap: wrap; gap: 1rem; }
+.round-sum .s { font-size: 1.25rem; }
+
+.final .totals { flex-wrap: wrap; justify-content: center; }
+.final .tot { border-color: var(--tc); padding: 1.2rem 2.2rem; display: flex; flex-direction: column; align-items: center; }
+.final .tot .pl { font-size: 2.2rem; }
+.final .tot.win { transform: scale(1.08); box-shadow: 0 0 40px color-mix(in srgb, var(--tc) 40%, transparent); }
+
+.ph-top .team-tag .badge { background: var(--tc, var(--t1)); }
+.team-pick button { color: #160f3a; }
+.ph-timer {
+  margin-top: .8rem; padding: .6rem .9rem; border-radius: 14px;
+  background: color-mix(in srgb, var(--ok) 18%, transparent); border: 2px solid var(--ok); color: var(--ok);
+}
+.ph-timer .row { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.ph-timer .sec { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.ph-timer .bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: .4rem; }
+.ph-timer .bar i { display: block; height: 100%; background: currentColor; transition: width .1s linear; }
+.ph-timer.urgent { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, transparent); animation: shake .4s ease-in-out infinite; }
+@keyframes shake { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+.ph-scores { flex-wrap: wrap; }
+.ph-scores .pill.me { border-color: var(--tc); color: var(--ink); }
+
 /* ---------- full screen button ---------- */
 .tv-right { display: flex; align-items: center; gap: 1rem; }
 .fs-btn {

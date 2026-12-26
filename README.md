@@ -1,6 +1,6 @@
 # Rangér Det! – family ranking quiz
 
-A quiz game for two teams. The TV shows six picture cards (e.g. six stadiums), and each team drags the cards into the right order on a phone, e.g. biggest to smallest. When the quizmaster presses **Vis resultat**, the TV reveals the correct order one card at a time and gives points.
+A quiz game for 2–6 teams. The TV shows six picture cards (e.g. six stadiums), and each team drags the cards into the right order on a phone, e.g. biggest to smallest. When the quizmaster presses **Vis resultat**, the TV reveals the correct order one card at a time and gives points.
 
 - **Play here:** https://akselross.github.io/ranger-quiz/
 - **Language:** Danish
@@ -13,20 +13,22 @@ A quiz game for two teams. The TV shows six picture cards (e.g. six stadiums), a
 ### 1. Before the guests arrive
 1. On the laptop connected to the TV, open **https://akselross.github.io/ranger-quiz/** in Chrome.
 2. Click **📺 Start som quizmaster**.
-3. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
-4. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
+3. In the lobby, pick the **quiz** (Quiz 1, Quiz 2 …) and the **number of teams** (2–6) with the − and + buttons.
+4. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
+5. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
 
 ### 2. Teams join
-- The TV shows one QR code per team. Each team scans its own code with a phone camera and opens the link.
+- The TV shows one QR code per team, each with its own colour and number. Each team scans its own code with a phone camera and opens the link.
 - You can click a team name on the TV (e.g. "Hold 1") and type a fun name instead.
 - When a phone is connected, its card on the TV says **Telefon forbundet**.
 
 ### 3. Play a round
 1. Click **Start quiz ▶**. The TV shows the question and six coloured picture cards.
-2. Each team drags the cards on its phone into order (number 1 at the top) and taps **🔒 Lås vores svar**. A team can still tap **Fortryd** to change its answer until you show the results.
-3. The score chips at the top of the TV show **✓ Svar låst** when a team is done.
-4. Click **Vis resultat ✨**. The correct order is revealed from #6 up to #1, alongside each team's guess and points. Phones show the team's own result.
-5. Click **Næste kategori ▶**. After 10 categories, **Se vinderen 🏆** shows the winner.
+2. Each team drags the cards on its phone into order (number 1 at the top) and taps **🔒 Lås vores svar**. A locked answer can't be changed.
+3. **The 15-second rule:** when the first team locks, a countdown starts on the TV and on the other teams' phones. When it hits 0, every team that hasn't locked gets the order currently on its phone locked automatically. A team whose phone never joined gets no answer that round.
+4. The score chips at the top of the TV show **✓ Låst** when a team is done.
+5. Click **Vis resultat ✨** (you can do this before the countdown ends). The correct order is revealed from #6 up to #1, alongside each team's guess and points. Phones show the team's own result.
+6. Click **Næste kategori ▶**. After 10 categories, **Se vinderen 🏆** shows the final standings.
 
 **Tip:** the → arrow key or the space bar does the "next" step, so you can use a presentation clicker.
 
@@ -42,15 +44,19 @@ A perfect round gives 6 × 3 + 5 = **23 points**.
 ### If something goes wrong
 - **A phone lost connection:** refresh the page on the phone. It rejoins the same team automatically.
 - **The TV page was refreshed or closed:** open the same link on the same laptop and click **Start som quizmaster** again. The game continues where it stopped, scores included.
-- **Start a new game:** click **Nyt spil** in the lobby or at the end. Scores reset, and the QR codes stay the same.
+- **Start a new game (e.g. the next quiz):** click **Nyt spil** at the end, then pick another quiz in the lobby. Scores reset, and teams and QR codes stay the same.
+- **Changing the number of teams:** do it in the lobby before starting. A phone whose team was removed is asked to pick a team again.
 - **A mistake in the last round:** **◀ Tilbage** goes back one step and removes that round's points.
 - The TV laptop must stay awake and on the internet. Turn off sleep mode during the quiz.
 
 ---
 
-## The 10 categories
+## The quizzes
 
-Geography (country area) · World's tallest buildings · Stadiums · Famous Danes (birth year) · Film (box office) · Music (release year) · Food (calories per 100 g) · Sport (Olympic medals) · Danish companies (revenue) · Danish history (year).
+Each quiz has 10 categories with six picture cards each.
+
+- **Quiz 1** (played December 2026): Geography (country area) · World's tallest buildings · Stadiums · Famous Danes (birth year) · Film (box office) · Music (release year) · Food (calories per 100 g) · Sport (Olympic medals) · Danish companies (revenue) · Danish history (year).
+- **Quiz 2:** Mountains (height) · Animals (weight) · Space (diameter) · Danish brands (year founded) · Film (running time) · Eurovision (winning year) · Chili (Scoville strength) · Tennis (Grand Slam titles) · Danish islands (area) · Inventions (year).
 
 The six items are deliberately picked from different places in each list, not just the top 6, so the order takes real knowledge.
 
@@ -58,10 +64,10 @@ The six items are deliberately picked from different places in each list, not ju
 
 ## Changing questions or pictures (optional)
 
-All questions live in **`questions.js`**. Each category has six items written in the **correct order** (number 1 first). The game shuffles them by itself. To change something:
+All questions live in **`questions.js`**, one block per quiz. To add a new quiz, copy a whole `window.QUIZZES.push({ … });` block, give it a new `id` and `title`, and it shows up in the lobby picker automatically. Each category has six items written in the **correct order** (number 1 first). The game shuffles them by itself. To change something:
 
 1. Open `questions.js` in any text editor and change the names, values or texts.
-2. If you add a new item, give it a short unique `id` and a `wiki` value. The `wiki` value is the end of its English Wikipedia address, e.g. `Eiffel_Tower`.
+2. If you add a new item, give it a short unique `id` and a `wiki` value. The `wiki` value is the end of its English Wikipedia address, e.g. `Eiffel_Tower`. If that page's main picture is a logo or map, write `file:` plus the exact Wikimedia Commons file name instead.
 3. To fetch a picture for each new item, open Terminal in this folder and run `python3 fetch_images.py`. To use your own picture instead, save it as `img/<id>.jpg`.
 4. Ask Claude to publish the change. It pushes the folder to GitHub, and the website updates within a minute.
 

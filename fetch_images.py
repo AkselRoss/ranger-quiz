@@ -52,10 +52,12 @@ def commons_search(query):
 
 
 def pick_image(title):
-    """search:<words> -> Commons photo search. Otherwise:
+    """search:<words> -> Commons photo search. file:<name> -> that Commons file. Otherwise:
     """
     if title.startswith("search:"):
         return commons_search(title[7:])
+    if title.startswith("file:"):  # an exact Wikimedia Commons file name
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(title[5:]) + "?width=960"
     """Lead image of the article, unless it is a logo/map (SVG) - then first photo in the article."""
     meta = json.loads(get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title)))
     lead = (meta.get("originalimage") or {}).get("source", "").split("?")[0]
