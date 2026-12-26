@@ -275,8 +275,25 @@
       else if (S.phase === "ranking") showResults();
       else if (S.phase === "reveal" && S.step >= 6) nextRound();
     }
+    // ---------- full screen
+    const fsBtn = $("fs-btn");
+    const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    function toggleFullscreen() {
+      const el = document.documentElement;
+      if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    }
+    function updateFsBtn() {
+      fsBtn.textContent = isFs() ? "✕" : "⛶";
+      fsBtn.title = isFs() ? "Afslut fuld skærm (F / Esc)" : "Fuld skærm (F)";
+    }
+    fsBtn.onclick = toggleFullscreen;
+    document.addEventListener("fullscreenchange", updateFsBtn);
+    document.addEventListener("webkitfullscreenchange", updateFsBtn);
+
     document.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT") return;
+      if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleFullscreen(); return; }
       if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); primary(); }
     });
 
@@ -313,7 +330,7 @@
       const main = (label, fn, dis) => h("button", { class: "btn", onclick: fn, disabled: dis || null }, label);
       if (S.phase === "lobby") {
         hint.textContent = "Scan QR-koden med holdets telefon. Tryk → eller mellemrum for at starte.";
-        box.append(ghost("Nyt spil", resetGame), main("Start quiz ▶", startQuiz));
+        box.append(ghost("Nyt spil", resetGame), ghost("📖 Regler", showRules), main("Start quiz ▶", startQuiz));
       } else if (S.phase === "ranking") {
         const both = S.subs.t1 && S.subs.t2;
         hint.textContent = both ? "Begge hold har låst deres svar!" : "Holdene rangerer kortene på deres telefon …";
@@ -377,6 +394,27 @@
       const on = connectedTeams();
       for (const k of TEAMS) inner.append(joinCard(k, on[k]));
       ov.append(inner);
+      document.body.append(ov);
+    }
+
+    function showRules() {
+      const ov = h("div", { class: "rules-overlay", onclick: () => ov.remove() });
+      const step = (n, title, text) => h("div", { class: "rule" },
+        h("div", { class: "num" }, n), h("div", {}, h("h3", {}, title), h("p", {}, text)));
+      const pts = (cls, p, text) => h("div", { class: "pt" }, h("span", { class: "gain " + cls }, p), h("span", {}, text));
+      ov.append(h("div", { class: "rules" },
+        h("h1", {}, "Sådan spiller I"),
+        h("div", { class: "rule-grid" },
+          step("1", "Se de seks kort", "Hver runde har en kategori og seks billeder på TV'et. Det er ikke nødvendigvis top 6. Det kan fx være nr. 1, 7, 20 og 50 på listen."),
+          step("2", "Ranger dem på telefonen", "Træk kortene i rækkefølge med nr. 1 øverst. Spørgsmålet fortæller, hvad der tæller, fx \"Størst øverst\"."),
+          step("3", "Lås jeres svar", "Tryk \"Lås vores svar\". I kan fortryde, indtil quizmasteren viser resultatet."),
+          step("4", "Se resultatet", "Den rigtige rækkefølge afsløres fra nr. 6 op til nr. 1, og I får point.")),
+        h("div", { class: "points" },
+          pts("p3", "+3", "Præcis rigtig plads"),
+          pts("p1", "+1", "Én plads ved siden af"),
+          pts("bonus", "+5", "Bonus for perfekt rækkefølge")),
+        h("p", { class: "foot" }, "10 kategorier · Max 23 point pr. runde · Flest point vinder 🏆"),
+        h("p", { class: "close" }, "Klik for at lukke")));
       document.body.append(ov);
     }
 
@@ -531,7 +569,16 @@
       const body = $("ph-body");
       body.innerHTML = "";
       if (!team) return body.append(pickTeam());
-      if (state.phase === "lobby") return body.append(centerMsg("🎉", "I er med!", "Venter på at quizmasteren starter spillet."));
+      if (state.phase === "lobby") {
+        const msg = centerMsg("🎉", "I er med!", "Venter på at quizmasteren starter spillet.");
+        msg.append(h("div", { class: "ph-rules" },
+          h("b", {}, "Sådan spiller I"),
+          h("p", {}, "Træk de seks kort i rækkefølge, nr. 1 øverst, og tryk \"Lås vores svar\"."),
+          h("p", {}, h("span", { class: "gain p3" }, "+3"), " præcis rigtig plads"),
+          h("p", {}, h("span", { class: "gain p1" }, "+1"), " én plads ved siden af"),
+          h("p", {}, h("span", { class: "gain bonus" }, "+5"), " bonus for perfekt rækkefølge")));
+        return body.append(msg);
+      }
       if (state.phase === "final") return body.append(finalMsg());
       if (state.phase === "ranking") return body.append(rankingView());
       if (state.revealing) return body.append(centerMsg("👀", "Kig på TV'et!", "Den rigtige rækkefølge bliver afsløret nu …"));

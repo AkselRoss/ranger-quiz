@@ -13,7 +13,8 @@ A quiz game for two teams. The TV shows six picture cards (e.g. six stadiums), a
 ### 1. Before the guests arrive
 1. On the laptop connected to the TV, open **https://akselross.github.io/ranger-quiz/** in Chrome.
 2. Click **📺 Start som quizmaster**.
-3. Make the browser full screen. Press `Ctrl + Cmd + F` on a Mac.
+3. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
+4. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
 
 ### 2. Teams join
 - The TV shows one QR code per team. Each team scans its own code with a phone camera and opens the link.
