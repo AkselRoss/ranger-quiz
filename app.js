@@ -10,7 +10,8 @@
   const PEER_PREFIX = "rangerdet-quiz-v1-";
   const STORE_KEY = "rangerdet-host-state-v2";
   const REVEAL_MS = 1500;
-  const COUNTDOWN_S = 15; // seconds the other teams get after the first team locks
+  const COUNTDOWN_OPTIONS = [0, 10, 15, 20, 30, 45, 60]; // 0 = off
+  const COUNTDOWN_DEFAULT = 15; // seconds the other teams get after the first team locks
   const MIN_TEAMS = 2, MAX_TEAMS = 8;
   const POINTS = { exact: 3, near: 1, perfect: 5 };
   const COLORS = [
@@ -126,6 +127,7 @@
       return {
         code: randomCode(),
         quizId: QUIZZES[0].id,
+        countdown: COUNTDOWN_DEFAULT, // set in the lobby; 0 = no countdown
         teams: makeTeams(2),
         phase: "lobby", // lobby | ranking | reveal | final
         round: 0,
@@ -140,7 +142,9 @@
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORE_KEY));
-        return s && Array.isArray(s.teams) && QUIZZES.some((q) => q.id === s.quizId) ? s : null;
+        if (!(s && Array.isArray(s.teams) && QUIZZES.some((q) => q.id === s.quizId))) return null;
+        if (typeof s.countdown !== "number") s.countdown = COUNTDOWN_DEFAULT;
+        return s;
       } catch { return null; }
     }
     function save() { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
@@ -207,7 +211,7 @@
       if (msg.type === "submit") {
         if (S.timeUp || S.subs[team] || !validOrder(msg.order, cur())) return;
         S.subs[team] = msg.order.slice();
-        if (!S.deadline && !allLocked()) S.deadline = Date.now() + COUNTDOWN_S * 1000; // first lock starts the clock
+        if (S.countdown > 0 && !S.deadline && !allLocked()) S.deadline = Date.now() + S.countdown * 1000; // first lock starts the clock
         save();
         broadcast();
         renderScores();
@@ -230,6 +234,7 @@
         rounds: cats().length,
         q: q ? { id: q.id, category: q.category, emoji: q.emoji, question: q.question, order: q.order, cards } : null,
         sub: team ? S.subs[team] || null : null,
+        countdown: S.countdown,
         remaining: S.phase === "ranking" && !allLocked() ? remainingMs() : null,
         timeUp: S.timeUp,
         revealing: S.phase === "reveal" && !done,
@@ -302,7 +307,7 @@
     }
     function resetGame() {
       if (!confirm("Start et helt nyt spil? Point nulstilles (holdene og deres QR-koder beholdes).")) return;
-      const keep = { code: S.code, teams: S.teams, quizId: S.quizId };
+      const keep = { code: S.code, teams: S.teams, quizId: S.quizId, countdown: S.countdown };
       S = Object.assign(newState(), keep);
       commit();
     }
@@ -319,6 +324,7 @@
       commit();
     }
     function setQuiz(id) { S.quizId = id; commit(); }
+    function setCountdown(sec) { S.countdown = sec; commit(); }
     function commit() { save(); broadcast(); render(); }
 
     // primary action for keyboard / clicker
@@ -390,8 +396,9 @@
       } else if (S.phase === "ranking") {
         if (allLocked()) hint.textContent = "Alle hold har låst deres svar!";
         else if (S.timeUp) hint.textContent = "Tiden er gået — svarene er låst.";
-        else if (S.deadline) hint.textContent = `Første hold har låst — de andre har ${COUNTDOWN_S} sekunder!`;
-        else hint.textContent = `Holdene rangerer på telefonen. Når første hold låser, får resten ${COUNTDOWN_S} sekunder.`;
+        else if (S.deadline) hint.textContent = `Første hold har låst — de andre har ${S.countdown} sekunder!`;
+        else if (S.countdown > 0) hint.textContent = `Holdene rangerer på telefonen. Når første hold låser, får resten ${S.countdown} sekunder.`;
+        else hint.textContent = "Holdene rangerer på telefonen. Tryk \"Vis resultat\", når alle er klar.";
         box.append(ghost("◀ Tilbage", prevRound), ghost("Vis QR-koder", showQrOverlay), main("Vis resultat ✨", showResults));
       } else if (S.phase === "reveal") {
         hint.textContent = S.step < 6 ? "Afslører den rigtige rækkefølge …" : "Point er givet. Klar til næste kategori?";
@@ -431,6 +438,8 @@
       const wrap = h("div", { class: "lobby" });
       const quizPick = h("div", { class: "seg" },
         ...QUIZZES.map((q) => h("button", { class: q.id === S.quizId ? "on" : "", onclick: () => setQuiz(q.id), title: q.note || "" }, q.title)));
+      const timerPick = h("div", { class: "seg", title: "Sekunder de andre hold får, når første hold har låst" },
+        ...COUNTDOWN_OPTIONS.map((sec) => h("button", { class: sec === S.countdown ? "on" : "", onclick: () => setCountdown(sec) }, sec === 0 ? "Fra" : `${sec}s`)));
       const stepper = h("div", { class: "stepper" },
         h("button", { onclick: () => setTeamCount(S.teams.length - 1), disabled: S.teams.length <= MIN_TEAMS || null }, "−"),
         h("span", {}, `${S.teams.length} hold`),
@@ -440,6 +449,7 @@
         h("div", { class: "setup" },
           h("div", { class: "setup-item" }, h("span", { class: "lbl" }, "Quiz"), quizPick),
           h("div", { class: "setup-item" }, h("span", { class: "lbl" }, "Hold"), stepper),
+          h("div", { class: "setup-item" }, h("span", { class: "lbl" }, "Nedtælling"), timerPick),
           h("div", { class: "setup-item" }, h("span", { class: "lbl" }, "Spilkode"), h("b", { class: "code" }, S.code)))));
       wrap.append(joinGrid());
       return wrap;
@@ -495,7 +505,9 @@
         h("div", { class: "rule-grid" },
           step("1", "Se de seks kort", "Hver runde har en kategori og seks billeder på TV'et. Det er ikke nødvendigvis top 6. Det kan fx være nr. 1, 7, 20 og 50 på listen."),
           step("2", "Ranger dem på telefonen", "Træk kortene i rækkefølge med nr. 1 øverst. Spørgsmålet fortæller, hvad der tæller, fx \"Størst øverst\"."),
-          step("3", "Lås jeres svar", `Tryk "Lås vores svar". Når første hold har låst, har de andre hold ${COUNTDOWN_S} sekunder — så låses deres svar automatisk.`),
+          step("3", "Lås jeres svar", S.countdown > 0
+            ? `Tryk "Lås vores svar". Når første hold har låst, har de andre hold ${S.countdown} sekunder — så låses deres svar automatisk.`
+            : "Tryk \"Lås vores svar\", når I er sikre. Et låst svar kan ikke ændres."),
           step("4", "Se resultatet", "Den rigtige rækkefølge afsløres fra nr. 6 op til nr. 1, og I får point.")),
         h("div", { class: "points" },
           pts("p3", "+3", "Præcis rigtig plads"),
@@ -655,7 +667,7 @@
       if (!el || !localDeadline) return;
       const ms = Math.max(0, localDeadline - Date.now());
       el.querySelector(".sec").textContent = Math.ceil(ms / 1000);
-      el.querySelector(".bar i").style.width = `${(ms / 15000) * 100}%`;
+      el.querySelector(".bar i").style.width = `${(ms / ((state.countdown || 15) * 1000)) * 100}%`;
       el.classList.toggle("urgent", ms <= 5000);
     }, 100);
 
@@ -692,7 +704,7 @@
       msg.append(h("div", { class: "ph-rules" },
         h("b", {}, "Sådan spiller I"),
         h("p", {}, "Træk de seks kort i rækkefølge, nr. 1 øverst, og tryk \"Lås vores svar\"."),
-        h("p", {}, `⏱ Når første hold har låst, har resten ${COUNTDOWN_S} sekunder.`),
+        state.countdown > 0 ? h("p", {}, `⏱ Når første hold har låst, har resten ${state.countdown} sekunder.`) : null,
         h("p", {}, h("span", { class: "gain p3" }, "+3"), " præcis rigtig plads"),
         h("p", {}, h("span", { class: "gain p1" }, "+1"), " én plads ved siden af"),
         h("p", {}, h("span", { class: "gain bonus" }, "+5"), " bonus for perfekt rækkefølge")));
@@ -741,7 +753,7 @@
       if (!locked && state.remaining != null) {
         wrap.append(h("div", { class: "ph-timer", id: "ph-timer" },
           h("div", { class: "row" }, h("span", {}, "⏱ Et hold har låst — skynd jer!"), h("b", { class: "sec" }, Math.ceil(state.remaining / 1000))),
-          h("div", { class: "bar" }, h("i", { style: `width:${(state.remaining / 15000) * 100}%` }))));
+          h("div", { class: "bar" }, h("i", { style: `width:${(state.remaining / ((state.countdown || 15) * 1000)) * 100}%` }))));
       }
       wrap.append(h("div", { class: "ph-list-wrap" }, ranks, list));
       const currentOrder = () => [...list.children].map((el) => el.dataset.id);
