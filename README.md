@@ -1,6 +1,6 @@
 # Rangér Det! – family ranking quiz
 
-A quiz game for 2–6 teams. The TV shows six picture cards (e.g. six stadiums), and each team drags the cards into the right order on a phone, e.g. biggest to smallest. When the quizmaster presses **Vis resultat**, the TV reveals the correct order one card at a time and gives points.
+A quiz game for 2–8 teams. The TV shows six picture cards (e.g. six stadiums), and each team drags the cards into the right order on a phone, e.g. biggest to smallest. When the quizmaster presses **Vis resultat**, the TV reveals the correct order one card at a time and gives points.
 
 - **Play here:** https://akselross.github.io/ranger-quiz/
 - **Language:** Danish
@@ -13,7 +13,7 @@ A quiz game for 2–6 teams. The TV shows six picture cards (e.g. six stadiums),
 ### 1. Before the guests arrive
 1. On the laptop connected to the TV, open **https://akselross.github.io/ranger-quiz/** in Chrome.
 2. Click **📺 Start som quizmaster**.
-3. In the lobby, pick the **quiz** (Quiz 1, Quiz 2 …) and the **number of teams** (2–6) with the − and + buttons.
+3. In the lobby, pick the **quiz** (Quiz 1, Quiz 2 …) and the **number of teams** (2–8) with the − and + buttons.
 4. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
 5. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
 

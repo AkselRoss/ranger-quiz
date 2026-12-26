@@ -11,7 +11,7 @@
   const STORE_KEY = "rangerdet-host-state-v2";
   const REVEAL_MS = 1500;
   const COUNTDOWN_S = 15; // seconds the other teams get after the first team locks
-  const MIN_TEAMS = 2, MAX_TEAMS = 6;
+  const MIN_TEAMS = 2, MAX_TEAMS = 8;
   const POINTS = { exact: 3, near: 1, perfect: 5 };
   const COLORS = [
     { hex: "#ff6b6b", name: "Rød" },
@@ -21,7 +21,7 @@
     { hex: "#5c9dff", name: "Blå" },
     { hex: "#c39bff", name: "Lilla" }
   ];
-  const TEAM_COLORS = ["#ffc93c", "#4cd7f5", "#ff7eb6", "#a3f06b", "#b69cff", "#ff9f5a"];
+  const TEAM_COLORS = ["#ffc93c", "#4cd7f5", "#ff7eb6", "#a3f06b", "#b69cff", "#ff9f5a", "#5eead4", "#f0abfc"];
   const teamColor = (id) => TEAM_COLORS[(parseInt(id.slice(1), 10) - 1) % TEAM_COLORS.length];
 
   // ---------------------------------------------------------------- helpers
@@ -357,6 +357,7 @@
       const box = $("tv-scores");
       box.innerHTML = "";
       box.classList.toggle("many", S.teams.length > 3);
+      box.classList.toggle("lots", S.teams.length > 6);
       if (S.phase === "lobby") return;
       const t = totals(false);
       const on = connectedTeams();
@@ -445,8 +446,8 @@
     }
     function joinGrid() {
       const n = S.teams.length;
-      const cols = n <= 3 ? n : n === 4 ? 4 : 3;
-      const qr = n <= 2 ? "min(26vh,260px)" : n <= 4 ? "min(22vh,220px)" : "min(15vh,150px)";
+      const cols = n <= 3 ? n : n === 4 ? 4 : n <= 6 ? 3 : 4;
+      const qr = n <= 2 ? "min(26vh,260px)" : n <= 4 ? "min(22vh,220px)" : n <= 6 ? "min(15vh,150px)" : "min(14vh,140px)";
       const grid = h("div", { class: "join-grid", style: `--cols:${cols};--qr:${qr}` });
       const on = connectedTeams();
       for (const team of teamsFull()) grid.append(joinCard(team, on[team.id]));
@@ -523,7 +524,7 @@
       const teams = teamsFull();
       const colors = Object.fromEntries(roundCards(S.code, S.quizId, q).map((c) => [c.id, c.color]));
       const many = teams.length > 3;
-      const cols = `5rem minmax(0,1fr) repeat(${teams.length}, ${many ? "7.5rem" : "11rem"})`;
+      const cols = `5rem minmax(0,1fr) repeat(${teams.length}, ${teams.length > 6 ? "6.5rem" : many ? "7.5rem" : "11rem"})`;
       const box = h("div", { class: "reveal" + (many ? " many" : "") });
       box.append(h("div", { class: "reveal-head", style: `grid-template-columns:${cols}` },
         h("div", { class: "th" }, "Plads"), h("div", {}, "Rigtigt svar"),
