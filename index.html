@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="robots" content="noindex">
+  <title>Rangér Det! – Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Start screen (shown when the link has no room code) -->
+  <section id="start" class="hidden">
+    <div>
+      <div class="logo"><span class="bars"><i></i><i></i><i></i></span>Rangér Det!</div>
+      <p>To hold. Seks billeder. Hvem kender den rigtige rækkefølge?</p>
+      <div class="actions">
+        <button class="btn big" id="btn-host">📺 Start som quizmaster</button>
+      </div>
+      <div class="join-code">
+        <input id="code-input" maxlength="4" placeholder="KODE" autocomplete="off">
+        <button class="btn ghost" id="btn-join">Deltag som hold</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quizmaster / TV -->
+  <section id="host" class="hidden">
+    <header class="tv-top">
+      <div class="logo"><span class="bars"><i></i><i></i><i></i></span>Rangér Det!</div>
+      <div class="scoreboard" id="tv-scores"></div>
+    </header>
+    <main class="tv-stage" id="tv-stage"></main>
+    <footer class="tv-bottom">
+      <div class="hint" id="tv-hint"></div>
+      <div class="controls" id="tv-controls"></div>
+    </footer>
+  </section>
+
+  <!-- Team phone -->
+  <section id="phone" class="hidden">
+    <header class="ph-top">
+      <div class="logo" style="font-size:1.2rem"><span class="bars"><i></i><i></i><i></i></span>Rangér Det!</div>
+      <div id="ph-team"></div>
+    </header>
+    <main class="ph-body" id="ph-body"></main>
+  </section>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="vendor/Sortable.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
