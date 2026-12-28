@@ -19,7 +19,8 @@ A quiz game for 2–8 teams. The TV shows six picture cards (e.g. six stadiums),
 
 ### 2. Teams join
 - The TV shows one QR code per team, each with its own colour and number. Each team scans its own code with a phone camera and opens the link.
-- You can click a team name on the TV (e.g. "Hold 1") and type a fun name instead.
+- Each team can name itself on its own phone: type the name under **Giv jeres hold et navn** and tap **Gem**. The name shows up on the TV and on every phone straight away. Later in the game, a team can tap its name at the top of the phone (✏️) to change it again.
+- The quizmaster can also click a team name on the TV (e.g. "Hold 1") and type a new one.
 - When a phone is connected, its card on the TV says **Telefon forbundet**.
 
 ### 3. Play a round
@@ -58,6 +59,7 @@ Each quiz has 10 categories with six picture cards each.
 - **Quiz 1** (played December 2026): Geography (country area) · World's tallest buildings · Stadiums · Famous Danes (birth year) · Film (box office) · Music (release year) · Food (calories per 100 g) · Sport (Olympic medals) · Danish companies (revenue) · Danish history (year).
 - **Quiz 2:** Mountains (height) · Animals (weight) · Space (diameter) · Danish brands (year founded) · Film (running time) · Eurovision (winning year) · Chili (Scoville strength) · Tennis (Grand Slam titles) · Danish islands (area) · Inventions (year).
 - **Quiz 3:** Rivers (length) · Animals (lifespan) · Speed (top speed) · Danish cities (population) · Danish TV series (premiere year) · Bands (year formed) · Food (water content) · Sport (distance) · Buildings (year completed) · The body (organ weight).
+- **Quiz 4 (New Year's Eve):** Beer (alcohol %) · Record transfers (fee) · Women on Instagram (followers) · The richest (fortune) · Folketinget (seats in 2022) · The national team (goals) · World leaders (age when taking office) · Sports salaries (earnings) · Champions League (titles) · Happy New Year (who hits midnight first). The follower counts, fortunes and earnings were checked on 28 December 2026 and will drift over time. Nikita Klæstrup has no free photo online, so her card shows her initials; to use a real photo, save it as `img/nikita.jpg`.
 
 The six items are deliberately picked from different places in each list, not just the top 6, so the order takes real knowledge.
 

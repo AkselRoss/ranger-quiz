@@ -203,6 +203,17 @@
         return;
       }
       const team = conn.team;
+      if (msg.type === "rename") {
+        const t = S.teams.find((x) => x.id === team);
+        const name = typeof msg.name === "string" ? msg.name.replace(/\s+/g, " ").trim().slice(0, 24) : "";
+        if (!t || !name || name === t.name) return;
+        t.name = name;
+        save(); broadcast(); renderScores();
+        const inp = document.querySelector(`.join-card[data-team="${team}"] input`);
+        if (inp && document.activeElement !== inp) inp.value = name;
+        if (S.phase === "final" || (S.phase === "reveal" && S.step >= 6)) renderStage(); // don't interrupt a running reveal
+        return;
+      }
       if (!team || !ids().includes(team) || S.phase !== "ranking") return;
       if (msg.type === "draft") {
         if (validOrder(msg.order, cur())) { S.drafts[team] = msg.order.slice(); save(); }
@@ -678,10 +689,14 @@
       box.innerHTML = "";
       const t = myTeam();
       if (!t) return;
-      box.append(h("div", { class: "team-tag" }, badge(t), t.name));
+      box.append(h("button", { class: "team-tag", title: "Skift holdnavn", onclick: () => {
+        const n = prompt("Jeres holdnavn:", t.name);
+        if (n && n.trim()) sendMsg({ type: "rename", name: n.trim().slice(0, 24) });
+      } }, badge(t), t.name, h("span", { class: "edit" }, "✏️")));
     }
     function render() {
       renderTeamTag();
+      if (document.activeElement && document.activeElement.id === "ph-name") return; // typing a team name – don't redraw under the keyboard
       const key = JSON.stringify([team, state.phase, state.round, state.q && state.q.id, state.sub, state.remaining != null, state.timeUp,
         !!state.result, state.revealing, state.teams, state.totals]);
       if (key === lastKey) return; // nothing new – don't disturb a drag in progress
@@ -701,6 +716,19 @@
     }
     function lobbyMsg() {
       const msg = centerMsg("🎉", "I er med!", "Venter på at quizmasteren starter spillet.");
+      const t = myTeam();
+      const input = h("input", { id: "ph-name", value: t ? t.name : "", maxlength: 24, placeholder: "Fx Team Bobler", "aria-label": "Holdnavn" });
+      const send = () => {
+        const n = input.value.trim();
+        if (n && (!t || n !== t.name)) sendMsg({ type: "rename", name: n.slice(0, 24) });
+      };
+      const saveName = () => { send(); input.blur(); };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") saveName(); });
+      // leaving the field also saves; redraw a moment later so a tap on "Gem" still lands
+      input.addEventListener("blur", () => { send(); setTimeout(() => { lastKey = ""; render(); }, 400); });
+      msg.append(h("div", { class: "ph-rename" },
+        h("label", { for: "ph-name" }, "Giv jeres hold et navn"),
+        h("div", { class: "row" }, input, h("button", { class: "btn", onclick: saveName }, "Gem"))));
       msg.append(h("div", { class: "ph-rules" },
         h("b", {}, "Sådan spiller I"),
         h("p", {}, "Træk de seks kort i rækkefølge, nr. 1 øverst, og tryk \"Lås vores svar\"."),

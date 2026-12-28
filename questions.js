@@ -518,3 +518,174 @@ window.QUIZZES.push({
     }
   ]
 });
+
+// ---------------------------------------------------------------------------
+// QUIZ 4 – Nytårsquizzen (nytårsaften 2026). Tal tjekket 28. dec. 2026.
+// ---------------------------------------------------------------------------
+window.QUIZZES.push({
+  id: "quiz4",
+  title: "Quiz 4",
+  note: "Nytårsquizzen: øl, fodbold, kvinder, penge, politik …",
+  categories: [
+    {
+      id: "oel",
+      category: "Øl",
+      emoji: "🍺",
+      question: "Ranger øllene efter alkoholprocent",
+      order: "Stærkest øverst",
+      source: "Alkohol i procent (vol.)",
+      items: [
+        { id: "cb-elephant", name: "Carlsberg Elephant", value: "7,2 %", wiki: "Carlsberg_Brewery" },
+        { id: "julebryg",  name: "Tuborg Julebryg",     value: "5,6 %", wiki: "Tuborg" },
+        { id: "heineken",  name: "Heineken",            value: "5,0 %", wiki: "Heineken_Pilsener" },
+        { id: "corona",    name: "Corona Extra",        value: "4,5 %", wiki: "Corona_(beer)" },
+        { id: "guinness",  name: "Guinness",            value: "4,2 %", wiki: "Guinness" },
+        { id: "nordic",    name: "Carlsberg Nordic (alkoholfri)", value: "0,5 %", wiki: "Non-alcoholic_beer" }
+      ]
+    },
+    {
+      id: "transfers",
+      category: "Rekordhandler",
+      emoji: "⚽",
+      question: "Ranger skiftene efter transfersum",
+      order: "Dyrest øverst",
+      source: "Transfersum i euro (Transfermarkt)",
+      items: [
+        { id: "neymar",   name: "Neymar (Barcelona → PSG, 2017)",          value: "222 mio. €",   wiki: "Neymar" },
+        { id: "mbappe",   name: "Mbappé (Monaco → PSG, 2018)",             value: "180 mio. €",   wiki: "Kylian_Mbappé" },
+        { id: "grealish", name: "Grealish (Aston Villa → Man City, 2021)", value: "117,5 mio. €", wiki: "Jack_Grealish" },
+        { id: "hojlund",  name: "Højlund (Atalanta → Man United, 2023)",   value: "ca. 74 mio. €", wiki: "Rasmus_Højlund" },
+        { id: "haaland",  name: "Haaland (Dortmund → Man City, 2022)",     value: "60 mio. €",    wiki: "Erling_Haaland" },
+        { id: "eriksen",  name: "Eriksen (Ajax → Tottenham, 2013)",        value: "ca. 13,5 mio. €", wiki: "Christian_Eriksen" }
+      ]
+    },
+    {
+      id: "instagram",
+      category: "Kvinder på Instagram",
+      emoji: "💃",
+      question: "Ranger kvinderne efter antal følgere på Instagram",
+      order: "Flest følgere øverst",
+      source: "Instagram-følgere, december 2026 (ca.)",
+      items: [
+        { id: "selena",    name: "Selena Gomez",       value: "ca. 400 mio.", wiki: "Selena_Gomez" },
+        { id: "taylor",    name: "Taylor Swift",       value: "ca. 270 mio.", wiki: "Taylor_Swift" },
+        { id: "dualipa",   name: "Dua Lipa",           value: "ca. 89 mio.",  wiki: "Dua_Lipa" },
+        { id: "skriver",   name: "Josephine Skriver",  value: "ca. 8 mio.",   wiki: "Josephine_Skriver" },
+        { id: "wozniacki", name: "Caroline Wozniacki", value: "ca. 1,3 mio.", wiki: "Caroline_Wozniacki" },
+        { id: "nikita",    name: "Nikita Klæstrup",    value: "ca. 145.000",  wiki: "Nikita_Klæstrup" }
+      ]
+    },
+    {
+      id: "rigeste",
+      category: "De rigeste",
+      emoji: "💰",
+      question: "Ranger personerne efter formue",
+      order: "Rigest øverst",
+      source: "Formue i dollar (Forbes, december 2026, ca.)",
+      items: [
+        { id: "musk",       name: "Elon Musk (Tesla, SpaceX)",            value: "ca. 970 mia. $", wiki: "Elon_Musk" },
+        { id: "zuckerberg", name: "Mark Zuckerberg (Facebook)",           value: "ca. 250 mia. $", wiki: "Mark_Zuckerberg" },
+        { id: "gates",      name: "Bill Gates (Microsoft)",               value: "ca. 118 mia. $", wiki: "Bill_Gates" },
+        { id: "povlsen",    name: "Anders Holch Povlsen (Bestseller)",    value: "ca. 17 mia. $",  wiki: "Bestseller_(company)" },
+        { id: "kirk",       name: "Kjeld Kirk Kristiansen (LEGO)",        value: "ca. 7 mia. $",   wiki: "Kjeld_Kirk_Kristiansen" },
+        { id: "kimk",       name: "Kim Kardashian (Skims)",               value: "ca. 1,7 mia. $", wiki: "Kim_Kardashian" }
+      ]
+    },
+    {
+      id: "folketinget",
+      category: "Folketinget",
+      emoji: "🏛️",
+      question: "Ranger partierne efter mandater ved valget i 2022",
+      order: "Flest mandater øverst",
+      source: "Mandater ved folketingsvalget 1. november 2022 (billedet viser partiets formand)",
+      items: [
+        { id: "p-s",  name: "Socialdemokratiet",        value: "50 mandater", wiki: "Mette_Frederiksen" },
+        { id: "p-v",  name: "Venstre",                  value: "23 mandater", wiki: "Troels_Lund_Poulsen" },
+        { id: "p-sf", name: "SF",                       value: "15 mandater", wiki: "Pia_Olsen_Dyhr" },
+        { id: "p-k",  name: "Det Konservative Folkeparti", value: "10 mandater", wiki: "Mona_Juul_(politician)" },
+        { id: "p-rv", name: "Radikale Venstre",         value: "7 mandater",  wiki: "Martin_Lidegaard" },
+        { id: "p-df", name: "Dansk Folkeparti",         value: "5 mandater",  wiki: "Morten_Messerschmidt" }
+      ]
+    },
+    {
+      id: "landsholdet",
+      category: "Landsholdet",
+      emoji: "🇩🇰",
+      question: "Ranger spillerne efter antal mål for Danmark",
+      order: "Flest mål øverst",
+      source: "Landskampsmål for herrelandsholdet (Eriksen pr. juni 2026)",
+      items: [
+        { id: "tomasson",   name: "Jon Dahl Tomasson",  value: "52 mål", wiki: "Jon_Dahl_Tomasson" },
+        { id: "eriksen",    name: "Christian Eriksen",  value: "46 mål", wiki: "Christian_Eriksen" },
+        { id: "mlaudrup",   name: "Michael Laudrup",    value: "37 mål", wiki: "Michael_Laudrup" },
+        { id: "bendtner",   name: "Nicklas Bendtner",   value: "30 mål", wiki: "Nicklas_Bendtner" },
+        { id: "ebbesand",   name: "Ebbe Sand",          value: "22 mål", wiki: "Ebbe_Sand" },
+        { id: "schmeichel", name: "Peter Schmeichel",   value: "1 mål",  wiki: "Peter_Schmeichel" }
+      ]
+    },
+    {
+      id: "ledere",
+      category: "Verdensledere",
+      emoji: "🌍",
+      question: "Ranger lederne efter alder, da de kom til magten",
+      order: "Ældst øverst",
+      source: "Alder ved tiltrædelse",
+      items: [
+        { id: "trump",   name: "Donald Trump (1. gang, 2017)", value: "70 år", wiki: "Donald_Trump" },
+        { id: "merkel",  name: "Angela Merkel",                value: "51 år", wiki: "Angela_Merkel" },
+        { id: "obama",   name: "Barack Obama",                 value: "47 år", wiki: "Barack_Obama" },
+        { id: "kennedy", name: "John F. Kennedy",              value: "43 år", wiki: "John_F._Kennedy" },
+        { id: "mette",   name: "Mette Frederiksen",            value: "41 år", wiki: "Mette_Frederiksen" },
+        { id: "macron",  name: "Emmanuel Macron",              value: "39 år", wiki: "Emmanuel_Macron" }
+      ]
+    },
+    {
+      id: "loenninger",
+      category: "Sportens lønninger",
+      emoji: "🤑",
+      question: "Ranger stjernerne efter indtjening på et år",
+      order: "Tjener mest øverst",
+      source: "Forbes 2026: indtjening maj 2025 – maj 2026, før skat",
+      items: [
+        { id: "ronaldo", name: "Cristiano Ronaldo", value: "300 mio. $",   wiki: "Cristiano_Ronaldo" },
+        { id: "messi",   name: "Lionel Messi",      value: "140 mio. $",   wiki: "Lionel_Messi" },
+        { id: "lebron",  name: "LeBron James",      value: "137,8 mio. $", wiki: "LeBron_James" },
+        { id: "curry",   name: "Stephen Curry",     value: "124,7 mio. $", wiki: "Stephen_Curry" },
+        { id: "mbappe",  name: "Kylian Mbappé",     value: "95 mio. $",    wiki: "Kylian_Mbappé" },
+        { id: "haaland", name: "Erling Haaland",    value: "80 mio. $",    wiki: "Erling_Haaland" }
+      ]
+    },
+    {
+      id: "cl",
+      category: "Champions League",
+      emoji: "🏆",
+      question: "Ranger klubberne efter antal Champions League-titler",
+      order: "Flest titler øverst",
+      source: "Europacup/Champions League-titler (inkl. 2026)",
+      items: [
+        { id: "realmadrid", name: "Real Madrid",       value: "15 titler", wiki: "Santiago_Bernabéu_Stadium" },
+        { id: "acmilan",    name: "AC Milan",          value: "7 titler",  wiki: "San_Siro" },
+        { id: "barca",      name: "FC Barcelona",      value: "5 titler",  wiki: "Camp_Nou" },
+        { id: "ajax",       name: "Ajax",              value: "4 titler",  wiki: "Johan_Cruyff_Arena" },
+        { id: "manutd",     name: "Manchester United", value: "3 titler",  wiki: "Old_Trafford" },
+        { id: "psg",        name: "Paris Saint-Germain", value: "2 titler (2025, 2026)", wiki: "Parc_des_Princes" }
+      ]
+    },
+    {
+      id: "nytaar",
+      category: "Godt nytår!",
+      emoji: "🎆",
+      question: "Hvor rammer de midnat først nytårsaften?",
+      order: "Først øverst",
+      source: "Tidsforskel til Danmark nytårsaften",
+      items: [
+        { id: "auckland", name: "New Zealand (Auckland)", value: "12 timer før os", wiki: "Auckland" },
+        { id: "sydney",   name: "Australien (Sydney)",    value: "10 timer før os", wiki: "Sydney_Opera_House" },
+        { id: "tokyo",    name: "Japan (Tokyo)",          value: "8 timer før os",  wiki: "Tokyo" },
+        { id: "bangkok",  name: "Thailand (Bangkok)",     value: "6 timer før os",  wiki: "Bangkok" },
+        { id: "denmark",  name: "Danmark (København)",    value: "Kl. 00 – det er nu!", wiki: "Copenhagen_City_Hall" },
+        { id: "newyork",  name: "USA (New York)",         value: "6 timer efter os", wiki: "Times_Square" }
+      ]
+    }
+  ]
+});

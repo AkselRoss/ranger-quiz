@@ -433,3 +433,13 @@ input { font: inherit; }
 .scoreboard.lots .score-chip .status { font-size: 0; }
 .scoreboard.lots .score-chip .status .dot { font-size: .7rem; }
 .scoreboard.lots .score-chip .status.locked::after { content: "✓"; font-size: .8rem; }
+
+/* ---------- team name from the phone */
+.ph-top button.team-tag { background: none; border: 0; color: inherit; font: inherit; font-weight: 800; font-size: 1.1rem; padding: 0; cursor: pointer; }
+.ph-top .team-tag .edit { font-size: .85rem; opacity: .7; }
+.ph-rename { width: 100%; max-width: 22rem; margin: 1.2rem auto 0; text-align: left; }
+.ph-rename label { display: block; font-weight: 700; margin-bottom: .45rem; }
+.ph-rename .row { display: flex; gap: .5rem; }
+.ph-rename input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: .7em .9em; border-radius: 14px; border: 2px solid var(--panel-line); background: rgba(255,255,255,.06); color: var(--ink); }
+.ph-rename input:focus { outline: none; border-color: var(--tc, #ffc93c); }
+.ph-rename .btn { padding: .7em 1.1em; }
