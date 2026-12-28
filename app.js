@@ -323,11 +323,16 @@
       commit();
     }
     function goHome() {
-      if (S.phase === "lobby") return;
-      if (!confirm("Tilbage til startskærmen? Det igangværende spil og pointene nulstilles (holdene, deres navne og QR-koder beholdes).")) return;
-      const keep = { code: S.code, teams: S.teams, quizId: S.quizId, countdown: S.countdown };
-      S = Object.assign(newState(), keep);
-      commit();
+      if (!confirm("Start helt forfra?\n\nAlt nulstilles: quiz, hold, holdnavne, point og indstillinger. Telefonerne bliver koblet fra og skal scanne de nye QR-koder.")) return;
+      for (const c of conns) try { c.send({ type: "reset" }); } catch {} // tell old phones the game is gone
+      setTimeout(() => {
+        for (const c of conns) try { c.close(); } catch {}
+        conns.clear();
+        S = newState();          // new code = new QR codes, default teams and settings
+        save();
+        startPeer();             // drops the old game address completely
+        render();
+      }, 300);
     }
     $("home-btn").addEventListener("click", goHome);
     function prevRound() {
@@ -407,7 +412,6 @@
       const box = $("tv-controls");
       const hint = $("tv-hint");
       box.innerHTML = "";
-      $("home-btn").hidden = S.phase === "lobby";
       const ghost = (label, fn) => h("button", { class: "btn ghost", onclick: fn }, label);
       const main = (label, fn, dis) => h("button", { class: "btn", onclick: fn, disabled: dis || null }, label);
       if (S.phase === "lobby") {
@@ -623,7 +627,7 @@
     show("phone");
     const hostId = PEER_PREFIX + code;
     let team = teamParam || localStorage.getItem("rangerdet-team-" + code) || null;
-    let peer = null, conn = null, retryTimer = null, lastData = 0;
+    let peer = null, conn = null, retryTimer = null, lastData = 0, gameOver = false;
     let state = null, lastKey = "";
     let sortable = null, localDeadline = null;
 
@@ -657,6 +661,7 @@
     }
     function retry() {
       clearTimeout(retryTimer);
+      if (gameOver) return;
       retryTimer = setTimeout(() => {
         if (!peer || peer.destroyed) return startPeer();
         if (peer.disconnected) { try { peer.reconnect(); } catch {} }
@@ -664,7 +669,7 @@
       }, 2500);
     }
     setInterval(() => { // if the TV goes quiet (laptop slept, wifi blip) reconnect
-      if (conn && conn.open && Date.now() - lastData > 15000) { lastData = Date.now(); openConn(); }
+      if (!gameOver && conn && conn.open && Date.now() - lastData > 15000) { lastData = Date.now(); openConn(); }
     }, 5000);
     function sendMsg(m, quiet) {
       if (conn && conn.open) { conn.send(m); return true; }
@@ -674,6 +679,15 @@
 
     function onData(msg) {
       lastData = Date.now();
+      if (msg && msg.type === "reset") { // the quizmaster started completely over: this game is gone
+        gameOver = true;
+        clearTimeout(retryTimer);
+        localStorage.removeItem("rangerdet-team-" + code);
+        if (sortable) { sortable.destroy(); sortable = null; }
+        $("ph-team").innerHTML = "";
+        setTimeout(() => { try { conn.close(); } catch {} try { peer.destroy(); } catch {} }, 100);
+        return status("🔄", "Spillet er startet forfra", "Scan den nye QR-kode på TV'et for at være med igen.");
+      }
       if (!msg || msg.type !== "state") return;
       state = msg;
       if (team && !state.teams.some((t) => t.id === team)) team = null; // team removed on the TV
