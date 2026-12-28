@@ -14,8 +14,9 @@ A quiz game for 2–8 teams. The TV shows six picture cards (e.g. six stadiums),
 1. On the laptop connected to the TV, open **https://akselross.github.io/ranger-quiz/** in Chrome.
 2. Click **📺 Start som quizmaster**.
 3. In the lobby, pick the **quiz** (Quiz 1, Quiz 2 …), the **number of teams** (2–8) with the − and + buttons, and the **countdown** (*Nedtælling*): Fra (off), 10, 15, 20, 30, 45 or 60 seconds.
-4. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
-5. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
+4. To switch quiz mid-game, click the **🏠** button in the top-right corner of the TV. It asks for confirmation, then takes you back to this start screen. Points are reset, but teams, their names and QR codes stay, so phones don't need to rescan.
+5. Click the **⛶** button in the top-right corner (or press **F**) to make the quiz full screen. Press **F** or **Esc** to exit.
+6. Click **📖 Regler** to show the rules on the TV before you start. Click anywhere to close them. The phones also show a short version of the rules while teams wait.
 
 ### 2. Teams join
 - The TV shows one QR code per team, each with its own colour and number. Each team scans its own code with a phone camera and opens the link.

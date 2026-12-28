@@ -443,3 +443,5 @@ input { font: inherit; }
 .ph-rename input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: .7em .9em; border-radius: 14px; border: 2px solid var(--panel-line); background: rgba(255,255,255,.06); color: var(--ink); }
 .ph-rename input:focus { outline: none; border-color: var(--tc, #ffc93c); }
 .ph-rename .btn { padding: .7em 1.1em; }
+
+.fs-btn[hidden] { display: none; }

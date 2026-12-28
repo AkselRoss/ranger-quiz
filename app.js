@@ -322,6 +322,14 @@
       S = Object.assign(newState(), keep);
       commit();
     }
+    function goHome() {
+      if (S.phase === "lobby") return;
+      if (!confirm("Tilbage til startskærmen? Det igangværende spil og pointene nulstilles (holdene, deres navne og QR-koder beholdes).")) return;
+      const keep = { code: S.code, teams: S.teams, quizId: S.quizId, countdown: S.countdown };
+      S = Object.assign(newState(), keep);
+      commit();
+    }
+    $("home-btn").addEventListener("click", goHome);
     function prevRound() {
       if (!confirm("Gå tilbage? Pointene for den aktuelle runde slettes.")) return;
       if (S.phase === "ranking" && S.round > 0) S.round--;
@@ -399,6 +407,7 @@
       const box = $("tv-controls");
       const hint = $("tv-hint");
       box.innerHTML = "";
+      $("home-btn").hidden = S.phase === "lobby";
       const ghost = (label, fn) => h("button", { class: "btn ghost", onclick: fn }, label);
       const main = (label, fn, dis) => h("button", { class: "btn", onclick: fn, disabled: dis || null }, label);
       if (S.phase === "lobby") {
